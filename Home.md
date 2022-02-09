@@ -25,6 +25,7 @@ Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jack
 `	RuleJSONParser parser = new RuleJSONParser();
 	parser.loadRules(jsonFileName);
 `
+
 In step 2, inject the parser into the RuleDefinitions implementation to load the rule objects.
 
 {{{
