@@ -128,7 +128,6 @@ Here is an example of a calc rule:
 
 
 
-{
 	"calcRules":
 		[
 			{
@@ -153,7 +152,7 @@ Here is an example of a calc rule:
 			},
 
 
-}}}
+
 
 Note the field values set to ''null''.
 
