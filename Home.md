@@ -1,22 +1,22 @@
 # Features
 
- 1. Simple, document based.  The definition document has the intelligence, not the Java code.
- 1. Reusable rules (configure one rule and use by other rules).
- 1. Supports expression language.
- 1. Include rule results in other rule expressions.
- 1. Caches runtime rule results so reusable rule only needs to be executed once.
- 1. To evaluate rules:
+1. Simple, document based.  The definition document has the intelligence, not the Java code.
+1. Reusable rules (configure one rule and use by other rules).
+1. Supports expression language.
+1. Include rule results in other rule expressions.
+1. Caches runtime rule results so reusable rule only needs to be executed once.
+1. To evaluate rules:
     a. Use MVEL expressions.
     a. Optional custom Java classes.
     a. Optional APIs.
- 1. Set and capture rule evaluation values that can be used in expressions and/or called externally for other needs.  
-  a. Keys, intended for i18n keys.
-  a. Scores, for such things as tree scoring
-  a. Flags
-  a. Actions
-  a. Reasons
- 1. Easily allows for multiple tenant implementations:
-  a. Separate config files for each client, division, department, etc.
+1. Set and capture rule evaluation values that can be used in expressions and/or called externally for other needs.  
+    a. Keys, intended for i18n keys.
+    a. Scores, for such things as tree scoring
+    a. Flags
+    a. Actions
+    a. Reasons
+1. Easily allows for multiple tenant implementations:
+    a. Separate config files for each client, division, department, etc.
 
 # Using
 
