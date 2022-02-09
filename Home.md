@@ -22,11 +22,11 @@
 
 Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jackson parser (com.fasterxml.jackson.core).  Any parser can be implemented, for instance for XML, MongoDB, etc., by writing a custom parser that implements the RuleParser interface.  In this example, a JSON file is parsed.  To reference the JSON document format, see verifyRulesDefinitions.JSON in the test.java folder.  See Document format below for more information.
 
-{{{
+`{{{`
 	RuleJSONParser parser = new RuleJSONParser();
 	parser.loadRules(jsonFileName);
 
-}}}
+'}}}'
 
 In step 2, inject the parser into the RuleDefinitions implementation to load the rule objects.
 
