@@ -32,37 +32,27 @@ In step 2, inject the parser into the RuleDefinitions implementation to load the
 
 In step 3, implement a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
 
-{{{
 	Logger logger = new MinimalLogger();
-}}}  
 
 In step 4, inject the definitions and the logger into the evaluator.
 
-{{{
 	RuleEvaluator ruleEvaluator = new RuleEvaluator(rules, logger);
-}}}
 
 For optional step 5, load any variables to be used by the rule expressions.
 
-{{{
 	TreeMap<String, Object> variables = new TreeMap<String, Object>();
 	Double amount = 11.50;
 	ruleEvaluator.setVariables(variables);
-}}}
 
 Then, call a rule.
 
-{{{
 	Integer ruleNumber = 17;
 	Boolean result = ruleEvaluator.evaluateRule(ruleNumber);
-}}}
 
 And, get whatever you need.
 
-{{{
 	String passFlag = ruleEvaluator.getPassFlag(ruleNumber);
 	Double passScore = ruleEvaluator.getCompositePassScore(ruleNumber);
-}}}
 
 ## Application structure
 
