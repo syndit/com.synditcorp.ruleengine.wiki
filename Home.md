@@ -90,13 +90,9 @@ Similar to an "and" rule, an "or" rule is a composite rule that references one o
 
 "All" composite rules are for when all the rules listed need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.  "All" composite rules always return TRUE.
 
-## 'Not' rules
+### 'Not' rules
 
-"Not" rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  Not rules are denoted in the rules document with a minus sign before the rule number.
-
- * Calc rules cannot reference other calc rules.
- * Again, 
- * Field values can be associated with calc and composite rules.  See "Rule fields" below.
+"Not" rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  'Not' rules are denoted in the rules document with a minus sign before the rule number.
 
 # Rule fields
 
@@ -106,7 +102,7 @@ There are 3 required fields:
  1. ''ruleNumber'' is an Integer unique to the particular rule JSON document.
  1. ''handlerClass'' is a Java class that implements RuleClassHandler and evaluates the MVEL expression, or makes an API or Java class call.
 
-If a MVEL expression is to be used, then the ''expression'' field is required.
+If a MVEL expression is to be used, then an ''expression'' field is required.
 
 The optional ''description'' field holds a meaningful description for the field. 
 
