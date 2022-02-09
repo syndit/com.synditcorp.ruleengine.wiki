@@ -70,13 +70,32 @@ And, get whatever you need.
 
 The rules engine uses "calc" rules, "and" rules, "or" rules, and "all" rules.
 
- * Calc (calculated) rules are where the expressions are evaluated, APIs called, or Java libraries called.  A calc rule returns a Boolean based on the expression's evaluation, or the API's or Java class' results. 
- * An "and" rule is a "composite" rule which references one or more calc rules, and/or one or more composite rules.  Each of the calc rules referenced directly, or via composite rules, must evaluate to TRUE.  At the first calc rule or other composite rule failure, the composite rule returns FALSE.  If all referenced rules pass, TRUE is returned.
- * Similar to an "and" rule, an "or" rule is a composite rule that references one or more calc rules, and/or one or more composite rules.  The difference is that only one rule needs to evaluate to TRUE.  At the first calc rule or composite rule pass, the composite rule returns TRUE. If no rules pass, then FALSE is returned.
- * "All" composite rules are for when all the rules listed need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.  "All" composite rules always return TRUE.
- * "Not" rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  Not rules are denoted in the rules document with a minus sign before the rule number.
+## Calc rules
+
+Calc (calculated) rules are where the expressions are evaluated, APIs called, or Java libraries called.  A calc rule returns a Boolean based on the expression's evaluation, or the API's or Java class' results. A calc rule cannot reference another calc rules.
+
+## Composite rules
+
+Composite rules are used to, effectively, build a decision tree using a document.  Composite rules can reference calc rules and other composite rules.  So, it's very simple to support a business requirement that involves as many decisions, or branches, as needed.
+
+### And rules
+
+An "and" rule is a "composite" rule which references one or more calc rules, and/or one or more composite rules.  Each of the calc rules referenced directly, or via composite rules, must evaluate to TRUE.  At the first calc rule or other composite rule failure, the composite rule returns FALSE.  If all referenced rules pass, TRUE is returned.
+
+### Or rules
+
+Similar to an "and" rule, an "or" rule is a composite rule that references one or more calc rules, and/or one or more composite rules.  The difference is that only one rule needs to evaluate to TRUE.  At the first calc rule or composite rule pass, the composite rule returns TRUE. If no rules pass, then FALSE is returned.
+
+### 'All' rules
+
+"All" composite rules are for when all the rules listed need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.  "All" composite rules always return TRUE.
+
+## 'Not' rules
+
+"Not" rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  Not rules are denoted in the rules document with a minus sign before the rule number.
+
  * Calc rules cannot reference other calc rules.
- * Again, composite rules can reference calc rules and other composite rules.  So, it's very simple to support a business requirement where something needs to happen if this and that are true, or this is true if the other is true, and so on.
+ * Again, 
  * Field values can be associated with calc and composite rules.  See "Rule fields" below.
 
 # Rule fields
