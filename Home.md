@@ -126,29 +126,29 @@ The effectiveDate, expirationDate, and active fields are not yet implemented.
 
 Here is an example of a calc rule:
 
-`{`
-	`"calcRules":`
-		`[`
-			`{`
-				`"ruleType" : "calc",`
-				`"ruleNumber" : "1",`
-				`"description" : "Rule 1 passes",`
-				`"expression" : "amount1 >= 1 && name1.matches('Buggs.*') && ID.matches('.*654.*')",`
-				`"handlerClass" : "com.synditcorp.rulesengine.handlers.DefaultRuleHandler",`
-				`"active" : "true",`
-				`"effectiveDate" : null,`
-				`"expirationDate" : null,`
-				`"passKey" : "passKey_1",`
-				`"failKey" : "failKey_1",`
-				`"passScore" : "1",`
-				`"failScore" : -1,`
-				`"passFlag" : "1FlagP",`
-				`"failFlag" : "1FlagF",`
-				`"passReason" : null,`
-				`"failReason" : null,`
-				`"passAction" : "1ActionP",`
-				`"failAction" : "1ActionF"			`
-			`},`
+{
+	"calcRules":
+		[
+			{
+				"ruleType" : "calc",
+				"ruleNumber" : "1",
+				"description" : "Rule 1 passes",
+				"expression" : "amount1 >= 1 && name1.matches('Buggs.*') && ID.matches('.*654.*')",
+				"handlerClass" : "com.synditcorp.rulesengine.handlers.DefaultRuleHandler",`
+				"active" : "true",
+				"effectiveDate" : null,
+				"expirationDate" : null,
+				"passKey" : "passKey_1",
+				"failKey" : "failKey_1",
+				"passScore" : "1",
+				"failScore" : -1,
+				"passFlag" : "1FlagP",
+				"failFlag" : "1FlagF",
+				"passReason" : null,
+				"failReason" : null,
+				"passAction" : "1ActionP",
+				"failAction" : "1ActionF"			`
+			},
 
 
 Note the field values set to ''null''.
