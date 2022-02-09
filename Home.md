@@ -92,7 +92,7 @@ Similar to an "and" rule, an "or" rule is a composite rule that references one o
 
 ### 'Not' rules
 
-"Not" rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  'Not' rules are denoted in the rules document with a minus sign before the rule number.
+_Not_ rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a Not rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a Not rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a Not rule, the evaluation will be TRUE.  'Not' rules are denoted in the rules document with a minus sign before the rule number.
 
 # Rule fields
 
