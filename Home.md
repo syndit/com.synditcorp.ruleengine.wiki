@@ -126,6 +126,7 @@ The effectiveDate, expirationDate, and active fields are not yet implemented.
 
 Here is an example of a calc rule:
 
+
 {
 	"calcRules":
 		[
@@ -156,6 +157,7 @@ Note the field values set to ''null''.
 Here is an example of an "and" rule:
 
 {{{
+
 	, "andRules" : 
 		[
 			{
