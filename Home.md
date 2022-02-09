@@ -127,6 +127,7 @@ The effectiveDate, expirationDate, and active fields are not yet implemented.
 Here is an example of a calc rule:
 
 {{{
+
 {
 	"calcRules":
 		[
@@ -150,6 +151,7 @@ Here is an example of a calc rule:
 				"passAction" : "1ActionP",
 				"failAction" : "1ActionF"			`
 			},
+
 
 }}}
 
