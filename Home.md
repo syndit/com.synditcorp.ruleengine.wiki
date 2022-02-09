@@ -29,14 +29,14 @@ Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jack
 
 ## Definition
 
-In step 2, inject the parser into the RuleDefinitions implementation to load the rule objects.
+In step 2, inject the parser into the RuleDefinition implementation to load the rule objects.
 
 	DefaultRuleDefinition rules = new DefaultRuleDefinition();
 	rules.loadRules(parser);
 
 ## Logger
 
-In step 3, implement a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
+In step 3, create a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
 
 	Logger logger = new MinimalLogger();
 
@@ -45,6 +45,8 @@ In step 3, implement a logger that implements org.slf4j.Logger interface.  Here 
 In step 4, inject the definitions and the logger into the evaluator.
 
 	RuleEvaluator ruleEvaluator = new RuleEvaluator(rules, logger);
+
+## Variables
 
 For optional step 5, load any variables to be used by the rule expressions.
 
