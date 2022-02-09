@@ -192,13 +192,13 @@ Here is an example of an "and" rule:
 				"compositeFailActions" : [1,2]
 			},
 
-}}}
+
 
 Note the composite field values set to an empty array.
 
 Here is an example of an "or" rule:
 
-{{{
+
 
 	, "orRules" : 
 		[
@@ -233,13 +233,13 @@ Here is an example of an "or" rule:
 			},
 
 
-}}}
+
 
 Note that composite values are only gathered for rule 10, even though this composite rule lists 2 other rules.
 
 Here is an example of an "all" rule:
 
-{{{
+
 
 	, "allRules" : 
 		[
@@ -264,7 +264,7 @@ Here is an example of an "all" rule:
 			},
 
 
-}}}
+
 
 Note that because "all" rules always return TRUE, only pass fields should be configured.
 
@@ -272,7 +272,7 @@ Note that because "all" rules always return TRUE, only pass fields should be con
 
 If an API or a Java class needs to be used, simply create a new handler that implements the com.synditcorp.ruleengine.interfaces.RuleClassHandler interface and then add whatever variables the API or class needs.  Then, in the rule definition, reference the new class:
 
-{{{
+
 	"calcRules":
 		[
 			{
@@ -283,7 +283,7 @@ If an API or a Java class needs to be used, simply create a new handler that imp
 				"handlerClass" : "com.synditcorp.rulesengine.handlers.CallWeatherServiceAPI",
 				"passFlag" : "Sunny",
 				"failFlag" : "Rain",
-}}}
+
 
 # Usage tips
 
