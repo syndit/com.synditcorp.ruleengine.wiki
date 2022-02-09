@@ -121,7 +121,7 @@ There are currently 10 other optional informational Rule fields that can be used
 
 If a field is not to be used, set it to ''null'' in the JSON document, or just don't include it in the JSON record.
 
-# Composite Rule fields 
+## Composite Rule fields 
 
 The ''compositeRules'' field is a comma separated list of calc and composite rules to evaluate. 
 
