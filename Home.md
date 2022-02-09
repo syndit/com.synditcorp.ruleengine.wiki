@@ -160,7 +160,7 @@ Here is an example of an "and" rule:
 
 
 
-	, "andRules" : 
+	"andRules" : 
 		[
 			{
 				"ruleType" : "and",
@@ -200,7 +200,7 @@ Here is an example of an "or" rule:
 
 
 
-	, "orRules" : 
+	"orRules" : 
 		[
 			{
 				"ruleType" : "or",
@@ -241,7 +241,7 @@ Here is an example of an "all" rule:
 
 
 
-	, "allRules" : 
+	"allRules" : 
 		[
 			{
 				"ruleType" : "all",
