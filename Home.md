@@ -6,17 +6,17 @@
 1. Include rule results in other rule expressions.
 1. Caches runtime rule results so reusable rule only needs to be executed once.
 1. To evaluate rules:
-    a. Use MVEL expressions.
-    a. Optional custom Java classes.
-    a. Optional APIs.
+    1. Use MVEL expressions.
+    1. Optional custom Java classes.
+    1. Optional APIs.
 1. Set and capture rule evaluation values that can be used in expressions and/or called externally for other needs.  
-    a. Keys, intended for i18n keys.
-    a. Scores, for such things as tree scoring
-    a. Flags
-    a. Actions
-    a. Reasons
+    1. Keys, intended for i18n keys.
+    1. Scores, for such things as tree scoring
+    1. Flags
+    1. Actions
+    1. Reasons
 1. Easily allows for multiple tenant implementations:
-    a. Separate config files for each client, division, department, etc.
+    1. Separate config files for each client, division, department, etc.
 
 # Using
 
