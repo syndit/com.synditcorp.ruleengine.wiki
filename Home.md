@@ -159,7 +159,7 @@ Note the field values set to ''null''.
 
 Here is an example of an "and" rule:
 
-{{{
+
 
 	, "andRules" : 
 		[
