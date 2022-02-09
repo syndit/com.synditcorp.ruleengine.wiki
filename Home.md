@@ -142,7 +142,7 @@ If a composite field is not to be used, set it to an empty array ([]), or don't 
 
 ## Accessing informational field values from other rules at runtime
 
-Each of the informational rule and composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use 'passReasons_15'.  To access the compositePassActions List, use 'compositePassActions_15'.
+Each of the informational rule and composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions List, use `compositePassActions_15`.
 
 
 ## Fields not yet implemented
