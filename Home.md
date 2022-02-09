@@ -27,10 +27,8 @@ Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jack
 
 In step 2, inject the parser into the RuleDefinitions implementation to load the rule objects.
 
-{{{
 	DefaultRuleDefinition rules = new DefaultRuleDefinition();
 	rules.loadRules(parser);
-}}}
 
 In step 3, implement a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
 
