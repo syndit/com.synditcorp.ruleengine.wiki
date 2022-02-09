@@ -18,7 +18,7 @@
  1. Easily allows for multiple tenant implementations:
   a. Separate config files for each client, division, department, etc.
 
-= Using =
+## Using
 
 Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jackson parser (com.fasterxml.jackson.core).  Any parser can be implemented, for instance for XML, MongoDB, etc., by writing a custom parser that implements the RuleParser interface.  In this example, a JSON file is parsed.  To reference the JSON document format, see verifyRulesDefinitions.JSON in the test.java folder.  See Document format below for more information.
 
@@ -69,7 +69,7 @@ And, get whatever you need.
 	Double passScore = ruleEvaluator.getCompositePassScore(ruleNumber);
 }}}
 
-= Application structure =
+## Application structure
 
 The rules engine uses "calc" rules, "and" rules, "or" rules, and "all" rules.
 
@@ -82,7 +82,7 @@ The rules engine uses "calc" rules, "and" rules, "or" rules, and "all" rules.
  * Again, composite rules can reference calc rules and other composite rules.  So, it's very simple to support a business requirement where something needs to happen if this and that are true, or this is true if the other is true, and so on.
  * Field values can be associated with calc and composite rules.  See "Rule fields" below.
 
-= Rule fields =
+## Rule fields
 
 There are 3 required fields:
 
@@ -109,7 +109,7 @@ There are currently 10 other optional informational Rule fields that can be used
 
 If a field is not to be used, set it to ''null'' in the JSON document, or just don't include it in the JSON record.
 
-== Composite Rule fields ==
+## Composite Rule fields 
 
 The ''compositeRules'' field is a comma separated list of calc and composite rules to evaluate. 
 
@@ -128,18 +128,18 @@ There are 10 other composite rule fields and these reference calc rule fields, o
 
 If a composite field is not to be used, set it to an empty array ([]), or don't include it in the record.
 
-== Accessing informational field values from other rules at runtime ==
+## Accessing informational field values from other rules at runtime
 
 Each of the informational rule and composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use {{{passReasons_15}}}.  To access the compositePassActions List, use {{{compositePassActions_15}}}.
 
 
-== Fields not yet implemented ==
+### Fields not yet implemented
 
 The effectiveDate, expirationDate, and active fields are not yet implemented.
 
-= JSON document format =
+## JSON document format
 
-Here is an example of a base rule:
+Here is an example of a calc rule:
 
 {{{
 {
@@ -281,7 +281,7 @@ Here is an example of an "all" rule:
 
 Note that because "all" rules always return TRUE, only pass fields should be configured.
 
-= Calling an API or Java classe =
+## Calling an API or Java classe
 
 If an API or a Java class needs to be used, simply create a new handler that implements the com.synditcorp.ruleengine.interfaces.RuleClassHandler interface and then add whatever variables the API or class needs.  Then, in the rule definition, reference the new class:
 
@@ -298,7 +298,7 @@ If an API or a Java class needs to be used, simply create a new handler that imp
 				"failFlag" : "Rain",
 }}}
 
-= Usage tips =
+## Usage tips
 
 The Syndit Rule Engine is intended to be very simple, with the JSON definition document providing the intelligence.  Over the years, the core Engine has not changed, only fields have been added, like passKey and passScore.  So, avoid the temptation of coding new functionality when a little bit of creativity with the definition document or a new handler can provide the solution.    
 
