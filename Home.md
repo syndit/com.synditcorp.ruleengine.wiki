@@ -20,27 +20,27 @@
 
 # Using
 
-##Parser
+## Parser
 
 Step 1 is to instantiate a parser.  Included is a parser for JSON using the Jackson parser (com.fasterxml.jackson.core).  Any parser can be implemented, for instance for XML, MongoDB, etc., by writing a custom parser that implements the RuleParser interface.  In this example, a JSON file is parsed.  To reference the JSON document format, see verifyRulesDefinitions.JSON in the test.java folder.  See Document format below for more information.
 
 	RuleJSONParser parser = new RuleJSONParser();
 	parser.loadRules(jsonFileName);
 
-##Definitions
+## Definition
 
 In step 2, inject the parser into the RuleDefinitions implementation to load the rule objects.
 
 	DefaultRuleDefinition rules = new DefaultRuleDefinition();
 	rules.loadRules(parser);
 
-##Logger
+## Logger
 
 In step 3, implement a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
 
 	Logger logger = new MinimalLogger();
 
-##Evaluator
+## Evaluator
 
 In step 4, inject the definitions and the logger into the evaluator.
 
@@ -52,7 +52,7 @@ For optional step 5, load any variables to be used by the rule expressions.
 	Double amount = 11.50;
 	ruleEvaluator.setVariables(variables);
 
-##Call a rule
+## Call a rule
 
 Then, call a rule.
 
