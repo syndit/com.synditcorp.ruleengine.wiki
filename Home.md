@@ -150,7 +150,7 @@ If a composite field is not to be used, set it to an empty array ([]), or don't 
 
 ## Accessing field values from other rules at runtime
 
-Each of the composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions list, use `compositePassActions_15`.
+Each of the rule fields values can be accessed by other rules at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions list, use `compositePassActions_15`.  Scores can be used to calculate expressions, like `passScore_231 * (passScore_17 / compositePassScore_31)`.
 
 
 ## Fields not yet implemented
