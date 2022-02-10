@@ -56,7 +56,7 @@ In step 4, inject the definitions and the logger into the evaluator.
 
 ## Variables
 
-For optional step 5, load any variables to be used by the rule expressions.
+For optional step 5, load any variables to be used by the rule expressions, APIs handlers, or Java handlers.
 
 	TreeMap<String, Object> variables = new TreeMap<String, Object>();
 	Double amount = 11.50;
