@@ -112,7 +112,7 @@ There are 3 required fields:
 
 If a MVEL expression is to be used, then an "expression" field is required.
 
-The optional "description" field holds a meaningful description for the field. 
+The optional "description" field holds a meaningful description for the rule. 
 
 There are currently 10 other optional informational Rule fields that can be used to store values associated with either a passing rule, or a failing rule.  These values can be accessed at runtime for whatever is needed.  For example, if a rule fails and the fail message needs to be presented in the UI, retrieve the rule's unique failKey field value, which is intended to hold an i18n key (but really can hold a value for whatever scheme is being used).  Note that field values are only available if the rule has been evaluated at runtime. The 10 fields are: 
 
