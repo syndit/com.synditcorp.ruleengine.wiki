@@ -106,7 +106,7 @@ If a MVEL expression is to be used, then an ''expression'' field is required.
 
 The optional ''description'' field holds a meaningful description for the field. 
 
-There are currently 10 other optional informational Rule fields that can be used to store values associated with either a passing rule, or a failing rule.  These values can be accessed at runtime for whatever is needed.  For example, if a rule fails and the fail message needs to be presented in the UI, retrieve the rule's unique "failKey" field value, which is intended to hold an i18n key (but really can hold a value for whatever scheme is being used).  The 10 fields are: 
+There are currently 10 other optional informational Rule fields that can be used to store values associated with either a passing rule, or a failing rule.  These values can be accessed at runtime for whatever is needed.  For example, if a rule fails and the fail message needs to be presented in the UI, retrieve the rule's unique "failKey" field value, which is intended to hold an i18n key (but really can hold a value for whatever scheme is being used).  Note that field values are only available if the rule has been evaluated at runtime. The 10 fields are: 
 
  1. ''passKey'' - String, intended to hold an i18n key
  1. ''failKey'' - String, intended to hold an i18n key
@@ -125,7 +125,7 @@ If a field is not to be used, set it to ''null'' in the JSON document, or just d
 
 The ''compositeRules'' field is a comma separated list of calc and composite rules to evaluate. 
 
-There are 10 other composite rule fields and these reference calc rule fields, or other composite rule fields, for a given rule number.  Referenced rule fields need not be in the composite field list (''compositeRules'' JSON field).  At runtime, the list of composite rule field values can be retrieved, but ''only'' for those calc and composite rules that have been evaluated.  For example, with an "or" rule, not all rules may have been evaluated.  With the exception of the score fields, all composite fields return a list of field values.  The score fields add the scores from the referenced fields that have been evaluated.  The 10 composite rule fields are:
+There are 10 other composite rule fields and these reference calc rule fields, or other composite rule fields, for a given rule number.  Referenced rule fields need not be in the composite field list (''compositeRules'' JSON field).  At runtime, the list of composite rule field values can be retrieved, but ''only'' for those calc and composite rules that have been evaluated at runtime.  For example, with an "or" rule, not all rules may have been evaluated.  With the exception of the score fields, all composite fields return a list of field values.  The score fields add the scores from the referenced fields that have been evaluated.  The 10 composite rule fields are:
 
  1. ''compositePassKeys'' - ArrayList<String> 
  1. ''compositeFailKeys'' - ArrayList<String>
@@ -199,8 +199,8 @@ Here is an example of an "and" rule:
 				"expirationDate" : null,
 				"passKey" : "passKey_10",
 				"failKey" : "failKey_10",
-				"passScore" : "10",
-				"failScore" : "-10",			
+				"passScore" : "passScore_27 + 13",
+				"failScore" : "passScore_27 - 13",			
 				"passFlag" : "10FlagP",
 				"failFlag" : "10FlagF",
 				"passReason" : "10ReasonP",
