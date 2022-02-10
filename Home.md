@@ -312,7 +312,7 @@ If an API or a Java class needs to be used, simply create a new handler that imp
 				"ruleNumber" : "1",
 				"description" : "Get forecast for today",
 				"expression" : null,
-				"handlerClass" : "com.mycompany.handlers.CallWeatherServiceAPI",
+				"handlerClass" : "com.yourcompany.handlers.CallWeatherServiceAPI",
 				"passFlag" : "Sunny",
 				"failFlag" : "Rain",
 
