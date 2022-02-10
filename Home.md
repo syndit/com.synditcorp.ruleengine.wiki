@@ -152,6 +152,14 @@ If a composite field is not to be used, set it to an empty array ([]), or don't 
 
 Each of the rule fields values can be accessed by other rules at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions list, use `compositePassActions_15`.  Scores can be used to calculate expressions, like `passScore_231 * (passScore_17 / compositePassScore_31)`.
 
+## Definition document information
+
+There are 4 fields useful to document the definition file:
+
+    1. definitionID - a String that holds a unique document ID.  This is useful if the definition document is to be stored in a non-SQL database, like MongoDB.
+    1. description - use for a meaningful description of the document.
+    1. version - for the document version.
+    1. startRule - if a particular rule is the starting rule of a decision tree, documenting it here will make it easy for reference at runtime to know which rule to call initially.
 
 ## Fields not yet implemented
 
