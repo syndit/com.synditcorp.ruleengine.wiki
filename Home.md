@@ -72,27 +72,27 @@ The rules engine uses "calc" rules, "and" rules, "or" rules, and "all" rules.
 
 ## Calc rules
 
-Calc (calculated) rules are where the expressions are evaluated, APIs called, or Java libraries called.  A calc rule returns a Boolean based on the expression's evaluation, or the API's or Java class' results. A calc rule cannot reference another calc rules.
+_Calc_ (calculated) rules are where the expressions are evaluated, APIs called, or Java libraries called.  A _calc_ rule returns a Boolean based on the expression's evaluation, or the API's or Java class' results. A _calc_ rule cannot reference other _calc_ rules.
 
 ## Composite rules
 
-Composite rules are used to, effectively, build a decision tree using a document.  Composite rules can reference calc rules and other composite rules.  So, it's very simple to support a business requirement that involves as many decisions, or branches, as needed.
+Composite rules are used to, effectively, build a decision tree using a document.  Composite rules can reference _calc_ rules and other composite rules.  So, it's very simple to support a business requirement that involves as many decisions, or branches, as needed.
 
 ### And rules
 
-An "and" rule is a "composite" rule which references one or more calc rules, and/or one or more composite rules.  Each of the calc rules referenced directly, or via composite rules, must evaluate to TRUE.  At the first calc rule or other composite rule failure, the composite rule returns FALSE.  If all referenced rules pass, TRUE is returned.
+An _and_ rule is a composite rule that references one or more _calc_ rules, and/or one or more composite rules.  Each of the _calc_ rules referenced directly, or via composite rules, must evaluate to TRUE.  At the first _calc_ rule or other composite rule failure, the _and_ rule returns FALSE.  If all referenced rules pass, TRUE is returned.
 
 ### Or rules
 
-Similar to an "and" rule, an "or" rule is a composite rule that references one or more calc rules, and/or one or more composite rules.  The difference is that only one rule needs to evaluate to TRUE.  At the first calc rule or composite rule pass, the composite rule returns TRUE. If no rules pass, then FALSE is returned.
+Similar to an _and_ rule, an _or_ rule is a composite rule that references one or more _calc_ rules, and/or one or more composite rules.  The difference is that only one rule needs to evaluate to TRUE.  At the first _calc_ rule or composite rule pass, the _or_ rule returns TRUE. If no rules pass, then FALSE is returned.
 
-### 'All' rules
+### All rules
 
-"All" composite rules are for when all the rules listed need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.  "All" composite rules always return TRUE.
+_All_ composite rules are for when all the rules referenced need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.
 
-### 'Not' rules
+### Not rules
 
-_Not_ rules are calc rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a _Not_ rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a _Not_ rule a rule that returns if the property is in Florida.  If the rule returns FALSE (the property is not in Florida) and it is being referenced as a _Not_ rule, the evaluation will be TRUE.  _Not_ rules are denoted in composite rules with a minus sign before the rule number.
+_Not_ rules are _calc_ rules or composite rules referenced in a composite rule that need the inverse to be true.  In other words, a _not_ rule is used when something needs to be not true or not false.  For example, if you need a rule that evaluates if a property is not in the state of Florida, reference as a _not_ rule a rule that returns if the property is in Florida.  If the rule returns FALSE, that is the property is not in Florida, and it is being referenced as a _not_ rule, the evaluation will be TRUE.  _Not_ rules are denoted in composite rules with a minus sign before the rule number.
 
 # Rule fields
 
@@ -140,9 +140,9 @@ There are 10 other composite rule fields and these reference calc rule fields, o
 
 If a composite field is not to be used, set it to an empty array ([]), or don't include it in the record.
 
-## Accessing informational field values from other rules at runtime
+## Accessing field values from other rules at runtime
 
-Each of the informational rule and composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions List, use `compositePassActions_15`.
+Each of the composite fields values can be accessed at runtime.  They are added to the variables collection and can be referenced using the field name followed by an underscore and then the rule number.  For example to access the passReasons value for rule 15, use `passReasons_15`.  To access the compositePassActions list, use `compositePassActions_15`.
 
 
 ## Fields not yet implemented
@@ -298,7 +298,7 @@ Here is an example of an "all" rule:
 
 
 
-Note that _all_ rules evaluates all of the rules in the compositeRules field list, therefore an _all_ rule may evaluate to both TRUE and FALSE depending upon the results of each of the rules it calls.  So care should be taken with the _all_ rule field pass and fail values.
+Note that _all_ rules evaluates all of the rules in the compositeRules field list, therefore an _all_ rule may evaluate to both TRUE and FALSE depending upon the results of each of the rules it calls.  So care should be taken using the _all_ rule field pass and fail values.
 
 # Calling an API or Java classe
 
