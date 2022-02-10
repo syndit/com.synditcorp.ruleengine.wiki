@@ -106,45 +106,45 @@ _Not_ rules are _calc_ rules or composite rules referenced in a composite rule t
 
 There are 3 required fields:
 
- 1. ''ruleType'' is either "calc", "or", "and", or "all".
- 1. ''ruleNumber'' is an Integer unique to the particular rule JSON document.
- 1. ''handlerClass'' is a Java class that implements RuleClassHandler and evaluates the MVEL expression, or makes an API or Java class call.
+ 1. ruleType - either "calc", "or", "and", or "all".
+ 1. ruleNumber - an Integer unique to the particular rule JSON document.
+ 1. handlerClass - is a Java class that implements RuleClassHandler and evaluates the MVEL expression, or makes an API or Java class call.
 
-If a MVEL expression is to be used, then an ''expression'' field is required.
+If a MVEL expression is to be used, then an "expression" field is required.
 
-The optional ''description'' field holds a meaningful description for the field. 
+The optional "description" field holds a meaningful description for the field. 
 
-There are currently 10 other optional informational Rule fields that can be used to store values associated with either a passing rule, or a failing rule.  These values can be accessed at runtime for whatever is needed.  For example, if a rule fails and the fail message needs to be presented in the UI, retrieve the rule's unique "failKey" field value, which is intended to hold an i18n key (but really can hold a value for whatever scheme is being used).  Note that field values are only available if the rule has been evaluated at runtime. The 10 fields are: 
+There are currently 10 other optional informational Rule fields that can be used to store values associated with either a passing rule, or a failing rule.  These values can be accessed at runtime for whatever is needed.  For example, if a rule fails and the fail message needs to be presented in the UI, retrieve the rule's unique failKey field value, which is intended to hold an i18n key (but really can hold a value for whatever scheme is being used).  Note that field values are only available if the rule has been evaluated at runtime. The 10 fields are: 
 
- 1. ''passKey'' - String, intended to hold an i18n key
- 1. ''failKey'' - String, intended to hold an i18n key
- 1. ''passScore'' - Double, intended for scoring a rule on a pass
- 1. ''failScore'' - Double, intended for scoring a rule on a fail
- 1. ''passFlag'' -  String, a flag for particular rule's pass
- 1. ''failFlag'' - String, a flag for particular rule's fail 
- 1. ''passReason'' - String, use to store a reason for particular rule's pass
- 1. ''failReason'' - String, use to store a reason for particular rule's fail
- 1. ''passAction'' -  String, use to store a reason for particular rule's pass
- 1. ''failAction'' -  String, use to store a reason for particular rule's fail
+ 1. passKey - String, intended to hold an i18n key
+ 1. failKey - String, intended to hold an i18n key
+ 1. passScore - Double, intended for scoring a rule on a pass
+ 1. failScore - Double, intended for scoring a rule on a fail
+ 1. passFlag -  String, a flag for particular rule's pass
+ 1. failFlag - String, a flag for particular rule's fail 
+ 1. passReason - String, use to store a reason for particular rule's pass
+ 1. failReason - String, use to store a reason for particular rule's fail
+ 1. passAction -  String, use to store a reason for particular rule's pass
+ 1. failAction -  String, use to store a reason for particular rule's fail
 
-If a field is not to be used, set it to ''null'' in the JSON document, or just don't include it in the JSON record.
+If a field is not to be used, set it to null in the JSON document, or just don't include it in the JSON record.
 
 ## Composite Rule fields 
 
-The ''compositeRules'' field is a comma separated list of calc and composite rules to evaluate. 
+The "compositeRules" field is a comma separated list of calc and composite rules to evaluate. 
 
-There are 10 other composite rule fields and these reference calc rule fields, or other composite rule fields, for a given rule number.  Referenced rule fields need not be in the composite field list (''compositeRules'' JSON field).  At runtime, the list of composite rule field values can be retrieved, but ''only'' for those calc and composite rules that have been evaluated at runtime.  For example, with an "or" rule, not all rules may have been evaluated.  With the exception of the score fields, all composite fields return a list of field values.  The score fields add the scores from the referenced fields that have been evaluated.  The 10 composite rule fields are:
+There are 10 other composite rule fields and these reference calc rule fields, or other composite rule fields, for a given rule number.  Referenced rule fields need not be in the composite field list ("compositeRules" field).  At runtime, the list of composite rule field values can be retrieved, but only for those calc and composite rules that have been evaluated at runtime.  For example, with an _or_ rule, not all rules may have been evaluated.  With the exception of the score fields, all composite fields return a list of field values.  The score fields add the scores from the referenced fields that have been evaluated.  The 10 composite rule fields are:
 
- 1. ''compositePassKeys'' - ArrayList<String> 
- 1. ''compositeFailKeys'' - ArrayList<String>
- 1. ''compositePassScore'' - Double
- 1. ''compositeFailScore'' - Double
- 1. ''compositePassFlags'' -  ArrayList<String>
- 1. ''compositeFailFlags'' - ArrayList<String> 
- 1. ''compositePassReasons'' - ArrayList<String>
- 1. ''compositeFailReasons'' - ArrayList<String>
- 1. ''compositePassActions'' -  ArrayList<String>
- 1. ''compositeFailActions'' -  ArrayList<String>
+ 1. compositePassKeys - ArrayList<String> 
+ 1. compositeFailKeys - ArrayList<String>
+ 1. compositePassScore - Double
+ 1. compositeFailScore - Double
+ 1. compositePassFlags -  ArrayList<String>
+ 1. compositeFailFlags - ArrayList<String> 
+ 1. compositePassReasons - ArrayList<String>
+ 1. compositeFailReasons - ArrayList<String>
+ 1. compositePassActions -  ArrayList<String>
+ 1. compositeFailActions -  ArrayList<String>
 
 If a composite field is not to be used, set it to an empty array ([]), or don't include it in the record.
 
@@ -189,7 +189,7 @@ Here is an example of a calc rule:
 
 
 
-Note the field values set to ''null''.
+Note the field values set to null.
 
 Here is an example of an "and" rule:
 
@@ -310,7 +310,7 @@ Note that _all_ rules evaluates all of the rules in the compositeRules field lis
 
 # Calling an API or Java classe
 
-If an API or a Java class needs to be used, simply create a new handler that implements the com.synditcorp.ruleengine.interfaces.RuleClassHandler interface and then add whatever variables the API or class needs.  Then, in the rule definition, reference the new class:
+If an API or a Java class needs to be used, simply create a new handler that implements the com.synditcorp.ruleengine.interfaces.RuleClassHandler interface and then pass whatever variables the API or class needs.  Then, in the rule definition, reference the new class:
 
 
 	"calcRules":
