@@ -1,3 +1,11 @@
+- [Features](#Features)
+- [Using](#Using)
+- [Application structure](#Application structure)
+- [Rule fields](#Rule fields)
+- [JSON document format](#JSON document format)
+- [Usage tips](#Usage tips)
+- [License](#License)
+
 # Features
 
 1. Simple, document based.  The definition document has the intelligence, not the Java code.
@@ -321,3 +329,13 @@ If an API or a Java class needs to be used, simply create a new handler that imp
 
 The Syndit Rule Engine is intended to be very simple, with the JSON definition document providing the intelligence.  Over the years, the core Engine has not changed, only fields have been added, like passKey and passScore.  So, avoid the temptation of coding new functionality when a little bit of creativity with the definition document or a new handler can provide the solution.    
 
+#License
+
+The MIT License (MIT)
+Copyright © 2021 Syndit Business Solutions, Inc. 
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
