@@ -1,5 +1,5 @@
-- [Features](#Features)
-- [Using](#Using)
+- [Features](# Features)
+- [Using](# Using)
 - [Application structure](#Application-structure)
 - [Rule fields](#Rule-fields)
 - [JSON document format](#JSON-document-format)
