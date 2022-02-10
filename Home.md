@@ -279,21 +279,26 @@ Here is an example of an "all" rule:
 				"effectiveDate" : null,
 				"expirationDate" : null,
 				"passKey" : "passKey_15",
-				"passScore" : "12",
-				"passFlag" : "12FlagP",
-				"passReason" : "12ReasonP",
+				"passScore" : "",
+				"passFlag" : "15FlagP",
+				"passReason" : "15ReasonP",
 				"passAction" : null,
-				"compositePassKeys": [10],
-				"compositePassScores" : [10],
-				"compositePassFlags" : [],
-				"compositePassReasons" : [10],
-				"compositePassActions" : [10],
+				"compositePassKeys": [],
+				"compositeFailKeys" : [],
+				"compositePassScores" : [],
+				"compositeFailScores" : [],
+				"compositePassFlags" : [31, 32, 33],
+				"compositeFailFlags" : [31, 32, 33],
+				"compositePassReasons" : [],
+				"compositeFailReasons" : [],
+				"compositePassActions" : [],
+				"compositeFailActions" : []
 			},
 
 
 
 
-Note that because "all" rules always return TRUE, only pass fields should be configured.
+Note that _all_ rules evaluates all of the rules in the compositeRules field list, therefore an _all_ rule may evaluate to both TRUE and FALSE depending upon the results of each of the rules it calls.  So care should be taken with the _all_ rule field pass and fail values.
 
 # Calling an API or Java classe
 
