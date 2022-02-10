@@ -6,7 +6,7 @@
 - [Usage tips](#Usage-tips)
 - [License](#License)
 
-# Features
+#Features
 
 1. Simple, document based.  The definition document has the intelligence, not the Java code.
 1. Reusable rules (configure one rule and use by other rules).
