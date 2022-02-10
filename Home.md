@@ -155,11 +155,10 @@ Each of the rule fields values can be accessed by other rules at runtime.  They 
 ## Definition document information
 
 There are 4 fields useful to document the definition file:
-
-    1. definitionID - a String that holds a unique document ID.  This is useful if the definition document is to be stored in a non-SQL database, like MongoDB.
-    1. description - use for a meaningful description of the document.
-    1. version - for the document version.
-    1. startRule - if a particular rule is the starting rule of a decision tree, documenting it here will make it easy for reference at runtime to know which rule to call initially.
+1. definitionID - a String that holds a unique document ID.  This is useful if the definition document is to be stored in a non-SQL database, like MongoDB.
+1. description - use for a meaningful description of the document.
+1. version - for the document version.
+1. startRule - if a particular rule is the starting rule of a decision tree, documenting it here will make it easy for reference at runtime to know which rule to call initially.
 
 ## Fields not yet implemented
 
