@@ -36,9 +36,9 @@ In step 2, inject the parser into the RuleDefinition implementation to load the 
 
 ## Logger
 
-In step 3, create a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.
+In step 3, create a logger that implements org.slf4j.Logger interface.  Here com.synditcorp.ruleengine.logging.MinimalLogger is used.  MinimalLogger is intended to be replaced.
 
-	Logger logger = new MinimalLogger();
+	Logger logger = new MinimalLogger(MinimalLogger.DEBUG);
 
 ## Evaluator
 
