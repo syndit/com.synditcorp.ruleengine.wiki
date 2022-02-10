@@ -329,7 +329,7 @@ If an API or a Java class needs to be used, simply create a new handler that imp
 
 The Syndit Rule Engine is intended to be very simple, with the JSON definition document providing the intelligence.  Over the years, the core Engine has not changed, only fields have been added, like passKey and passScore.  So, avoid the temptation of coding new functionality when a little bit of creativity with the definition document or a new handler can provide the solution.    
 
-#License
+# License
 
 The MIT License (MIT)
 Copyright © 2021 Syndit Business Solutions, Inc. 
