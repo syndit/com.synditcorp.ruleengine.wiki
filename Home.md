@@ -16,7 +16,7 @@
     1. Actions
     1. Reasons
 1. Easily allows for multiple tenant implementations:
-    1. Separate config files for each client, division, department, etc.
+    1. Separate documents for each client, division, department, etc.
 
 # Using
 
