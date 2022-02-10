@@ -1,9 +1,9 @@
 - [Features](#Features)
 - [Using](#Using)
-- [Application structure](#Application structure)
-- [Rule fields](#Rule fields)
-- [JSON document format](#JSON document format)
-- [Usage tips](#Usage tips)
+- [Application structure](#Application-structure)
+- [Rule fields](#Rule-fields)
+- [JSON document format](#JSON-document-format)
+- [Usage tips](#Usage-tips)
 - [License](#License)
 
 # Features
