@@ -124,8 +124,8 @@ There are currently 10 other optional informational Rule fields that can be used
  1. failFlag - String, a flag for particular rule's fail 
  1. passReason - String, use to store a reason for particular rule's pass
  1. failReason - String, use to store a reason for particular rule's fail
- 1. passAction -  String, use to store a reason for particular rule's pass
- 1. failAction -  String, use to store a reason for particular rule's fail
+ 1. passAction -  String, use to store an action for particular rule's pass
+ 1. failAction -  String, use to store an action for particular rule's fail
 
 If a field is not to be used, set it to null in the JSON document, or just don't include it in the JSON record.
 
