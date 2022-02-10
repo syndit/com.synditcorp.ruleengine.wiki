@@ -88,7 +88,7 @@ Similar to an _and_ rule, an _or_ rule is a composite rule that references one o
 
 ### All rules
 
-_All_ composite rules are for when all the rules referenced need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.
+_All_ composite rules are for when all the rules referenced need to be evaluated.  This type of rule is used when variables need to be set that other rules rely upon.  _All_ rules always return TRUE.
 
 ### Not rules
 
@@ -298,7 +298,7 @@ Here is an example of an "all" rule:
 
 
 
-Note that _all_ rules evaluates all of the rules in the compositeRules field list, therefore an _all_ rule may evaluate to both TRUE and FALSE depending upon the results of each of the rules it calls.  So care should be taken using the _all_ rule field pass and fail values.
+Note that _all_ rules evaluates all of the rules in the compositeRules field list, therefore an _all_ rule may set both true and false pass and fail field values depending upon the results of each of the rules it calls.  So care should be taken using the _all_ rule field pass and fail values.
 
 # Calling an API or Java classe
 
